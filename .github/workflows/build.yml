@@ -34,11 +34,11 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  VSG_TAG: v1.1.15
-  VSGXCHANGE_TAG: v1.1.13
-  VSGIMGUI_TAG: v0.7.0
-  ASSIMP_TAG: v6.0.4
-  GLSLANG_TAG: 16.3.0
+  VSG_TAG: v1.1.18
+  VSGXCHANGE_TAG: v1.1.15
+  VSGIMGUI_TAG: v0.10.0
+  ASSIMP_TAG: v6.0.6
+  GLSLANG_TAG: 16.7.0
 
 jobs:
   build:

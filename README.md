@@ -14,13 +14,13 @@ One install prefix per configuration (`vsg-<BuildType>/`) containing:
 
 | Component | Tag | Form | Why |
 |---|---|---|---|
-| [VulkanSceneGraph](https://github.com/vsg-dev/VulkanSceneGraph) | `v1.1.15` | **static (PIC)** | Core scene graph / Vulkan renderer |
-| [vsgXchange](https://github.com/vsg-dev/vsgXchange) | `v1.1.13` | **static (PIC)** | Asset readers/writers (`vsgXchange::all`) |
-| [vsgImGui](https://github.com/vsg-dev/vsgImGui) | `v0.7.0` | **static (PIC)** | Dear ImGui + ImPlot integration (imgui/implot compiled in from its pinned submodules) |
-| [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) | `vulkan-sdk-1.4.341.0` | headers | vsg headers include `<vulkan/vulkan.h>` |
-| [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) | `vulkan-sdk-1.4.341.0` | **link artifact only** (`libvulkan.so` / `vulkan-1.lib`) | Consumers link it; the *runtime* loader stays the host's |
-| [glslang](https://github.com/KhronosGroup/glslang) | `16.3.0` | static (PIC) | Runtime GLSL→SPIR-V compiler (`VSG_SUPPORTS_ShaderCompiler`) |
-| [assimp](https://github.com/assimp/assimp) | `v6.0.4` | static (PIC) | Model importers for the vsgXchange assimp reader |
+| [VulkanSceneGraph](https://github.com/vsg-dev/VulkanSceneGraph) | `v1.1.18` | **static (PIC)** | Core scene graph / Vulkan renderer |
+| [vsgXchange](https://github.com/vsg-dev/vsgXchange) | `v1.1.15` | **static (PIC)** | Asset readers/writers (`vsgXchange::all`) |
+| [vsgImGui](https://github.com/vsg-dev/vsgImGui) | `v0.10.0` | **static (PIC)** | Dear ImGui + ImPlot integration (imgui/implot compiled in from its pinned submodules) |
+| [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) | `vulkan-sdk-1.4.363.0` | headers | vsg headers include `<vulkan/vulkan.h>` |
+| [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) | `vulkan-sdk-1.4.363.0` | **link artifact only** (`libvulkan.so` / `vulkan-1.lib`) | Consumers link it; the *runtime* loader stays the host's |
+| [glslang](https://github.com/KhronosGroup/glslang) | `16.7.0` | static (PIC) | Runtime GLSL→SPIR-V compiler (`VSG_SUPPORTS_ShaderCompiler`) |
+| [assimp](https://github.com/assimp/assimp) | `v6.0.6` | static (PIC) | Model importers for the vsgXchange assimp reader |
 
 Tags are pinned in `scripts/build.*` and `.github/workflows/build.yml`, and
 match the versions modeuler-ng previously received from vcpkg (baseline
@@ -117,7 +117,7 @@ equivalent: DLLs export nothing that is not `__declspec(dllexport)`ed.
   shader compiler (it only warns when glslang is missing) or if the optimizer
   sneaks back in.
 - **vsgXchange**: `assimp` reader ON — every other optional dependency
-  (freetype, curl, GDAL, OpenEXR, KTX, draco, OSG) is pre-seeded OFF so a
+  (freetype, curl, GDAL, OpenEXR, KTX, draco, meshoptimizer, OSG) is pre-seeded OFF so a
   library found on the build host can never leak into the artifact. The
   dependency-free built-in readers (stbi, dds, ktx-read, glTF, 3DTiles, cpp,
   bin) are always present. The build fails if assimp is not picked up
@@ -233,8 +233,8 @@ Change the tags in `.github/workflows/build.yml` (and the defaults in
 the workflow with **`publish: true`** to produce the `vsg-<tag>` release.
 Tell consumers to re-pin afterwards — every asset's SHA256 changes on a
 publish, whether or not its contents did. Mind upstream's cross-version constraints:
-vsgXchange `v1.1.13` requires vsg ≥ 1.1.14, vsgImGui `v0.7.0` requires
-vsg ≥ 1.1.10, vsgXchange requires assimp ≥ 5.1. The glslang archive list in
+vsgXchange `v1.1.15` requires vsg ≥ 1.1.14, vsgImGui `v0.10.0` requires
+vsg ≥ 1.1.13, vsgXchange requires assimp ≥ 5.1. The glslang archive list in
 the generated config is discovered, not hardcoded, but `pick_lib` only checks
 that a **file exists**, not that it contains anything. glslang 16.3.0 has
 already consolidated its code into `libglslang.a`, and `libSPIRV.a`,

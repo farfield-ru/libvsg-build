@@ -21,12 +21,12 @@
 # _work/install/vsg-<BuildType>/.
 #
 # Environment overrides:
-#   VSG_TAG        - vsg-dev/VulkanSceneGraph tag (default: v1.1.15)
-#   VSGXCHANGE_TAG - vsg-dev/vsgXchange tag       (default: v1.1.13)
-#   VSGIMGUI_TAG   - vsg-dev/vsgImGui tag         (default: v0.7.0)
-#   ASSIMP_TAG     - assimp/assimp tag            (default: v6.0.4)
-#   GLSLANG_TAG    - KhronosGroup/glslang tag     (default: 16.3.0)
-#   VULKAN_TAG     - Khronos Vulkan-Headers/Loader tag (default: vulkan-sdk-1.4.341.0)
+#   VSG_TAG        - vsg-dev/VulkanSceneGraph tag (default: v1.1.18)
+#   VSGXCHANGE_TAG - vsg-dev/vsgXchange tag       (default: v1.1.15)
+#   VSGIMGUI_TAG   - vsg-dev/vsgImGui tag         (default: v0.10.0)
+#   ASSIMP_TAG     - assimp/assimp tag            (default: v6.0.6)
+#   GLSLANG_TAG    - KhronosGroup/glslang tag     (default: 16.7.0)
+#   VULKAN_TAG     - Khronos Vulkan-Headers/Loader tag (default: vulkan-sdk-1.4.363.0)
 
 set -euo pipefail
 
@@ -36,14 +36,14 @@ case "$BUILD_TYPE" in
   *) echo "Unsupported build type '$BUILD_TYPE'. Supported: Release, Debug, RelWithDebInfo" >&2; exit 1 ;;
 esac
 
-VSG_TAG="${VSG_TAG:-v1.1.15}"
-VSGXCHANGE_TAG="${VSGXCHANGE_TAG:-v1.1.13}"
-VSGIMGUI_TAG="${VSGIMGUI_TAG:-v0.7.0}"
-ASSIMP_TAG="${ASSIMP_TAG:-v6.0.4}"
-GLSLANG_TAG="${GLSLANG_TAG:-16.3.0}"
+VSG_TAG="${VSG_TAG:-v1.1.18}"
+VSGXCHANGE_TAG="${VSGXCHANGE_TAG:-v1.1.15}"
+VSGIMGUI_TAG="${VSGIMGUI_TAG:-v0.10.0}"
+ASSIMP_TAG="${ASSIMP_TAG:-v6.0.6}"
+GLSLANG_TAG="${GLSLANG_TAG:-16.7.0}"
 # Vulkan-Headers and Vulkan-Loader tags track the SDK version this repo used
 # to install on the runners before it started building Vulkan itself.
-VULKAN_TAG="${VULKAN_TAG:-vulkan-sdk-1.4.341.0}"
+VULKAN_TAG="${VULKAN_TAG:-vulkan-sdk-1.4.363.0}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$ROOT/_work"
@@ -253,6 +253,7 @@ build vsgxchange \
   -DvsgXchange_openexr=OFF \
   -DvsgXchange_ktx=OFF \
   -DvsgXchange_draco=OFF \
+  -DvsgXchange_meshoptimizer=OFF \
   -DvsgXchange_OSG=OFF
 
 # vsgXchange creates the vsgXchange_assimp option only when find_package
