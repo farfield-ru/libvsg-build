@@ -21,12 +21,12 @@
 # relying on CMake's default.
 #
 # Environment overrides:
-#   VSG_TAG        - vsg-dev/VulkanSceneGraph tag (default: v1.1.15)
-#   VSGXCHANGE_TAG - vsg-dev/vsgXchange tag       (default: v1.1.13)
-#   VSGIMGUI_TAG   - vsg-dev/vsgImGui tag         (default: v0.7.0)
-#   ASSIMP_TAG     - assimp/assimp tag            (default: v6.0.4)
-#   GLSLANG_TAG    - KhronosGroup/glslang tag     (default: 16.3.0)
-#   VULKAN_TAG     - Khronos Vulkan-Headers/Loader tag (default: vulkan-sdk-1.4.341.0)
+#   VSG_TAG        - vsg-dev/VulkanSceneGraph tag (default: v1.1.18)
+#   VSGXCHANGE_TAG - vsg-dev/vsgXchange tag       (default: v1.1.15)
+#   VSGIMGUI_TAG   - vsg-dev/vsgImGui tag         (default: v0.10.0)
+#   ASSIMP_TAG     - assimp/assimp tag            (default: v6.0.6)
+#   GLSLANG_TAG    - KhronosGroup/glslang tag     (default: 16.7.0)
+#   VULKAN_TAG     - Khronos Vulkan-Headers/Loader tag (default: vulkan-sdk-1.4.363.0)
 
 param(
     [ValidateSet('Release', 'Debug', 'RelWithDebInfo')]
@@ -35,14 +35,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$VsgTag        = if ($env:VSG_TAG)        { $env:VSG_TAG }        else { 'v1.1.15' }
-$VsgXchangeTag = if ($env:VSGXCHANGE_TAG) { $env:VSGXCHANGE_TAG } else { 'v1.1.13' }
-$VsgImGuiTag   = if ($env:VSGIMGUI_TAG)   { $env:VSGIMGUI_TAG }   else { 'v0.7.0' }
-$AssimpTag     = if ($env:ASSIMP_TAG)     { $env:ASSIMP_TAG }     else { 'v6.0.4' }
-$GlslangTag    = if ($env:GLSLANG_TAG)    { $env:GLSLANG_TAG }    else { '16.3.0' }
+$VsgTag        = if ($env:VSG_TAG)        { $env:VSG_TAG }        else { 'v1.1.18' }
+$VsgXchangeTag = if ($env:VSGXCHANGE_TAG) { $env:VSGXCHANGE_TAG } else { 'v1.1.15' }
+$VsgImGuiTag   = if ($env:VSGIMGUI_TAG)   { $env:VSGIMGUI_TAG }   else { 'v0.10.0' }
+$AssimpTag     = if ($env:ASSIMP_TAG)     { $env:ASSIMP_TAG }     else { 'v6.0.6' }
+$GlslangTag    = if ($env:GLSLANG_TAG)    { $env:GLSLANG_TAG }    else { '16.7.0' }
 # Vulkan-Headers and Vulkan-Loader tags track the SDK version this repo used
 # to install on the runners before it started building Vulkan itself.
-$VulkanTag     = if ($env:VULKAN_TAG)     { $env:VULKAN_TAG }     else { 'vulkan-sdk-1.4.341.0' }
+$VulkanTag     = if ($env:VULKAN_TAG)     { $env:VULKAN_TAG }     else { 'vulkan-sdk-1.4.363.0' }
 
 $Root = Split-Path -Parent $PSScriptRoot
 $Work = Join-Path $Root '_work'
@@ -202,6 +202,7 @@ Build-Component vsgxchange @(
     '-DvsgXchange_openexr=OFF',
     '-DvsgXchange_ktx=OFF',
     '-DvsgXchange_draco=OFF',
+    '-DvsgXchange_meshoptimizer=OFF',
     '-DvsgXchange_OSG=OFF'
 )
 
